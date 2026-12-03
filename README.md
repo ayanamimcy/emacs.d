@@ -181,6 +181,7 @@ iOS 上用 Beorg 时，要在 Beorg 的设置里加上 `NEXT`、`WAIT`、`CANCEL
 | `C-.` | 对当前候选项执行动作 |
 | `C-x u` | 撤销树 |
 | `F5` | 切换亮色 / 暗色主题 |
+| `C-x C-=` / `C-x C--` / `C-x C-0` | 放大 / 缩小 / 还原字号（Ctrl+滚轮、触摸板捏合不调字号，免得误碰） |
 | `` C-` `` / `C-c t` | 在底部弹出 / 收起终端（终端里的 Emacs 只能用 `C-c t`） |
 | `C-x d` / `C-x C-j` | 打开目录 / 当前文件所在的目录 |
 | `C-x g` | magit：当前仓库的状态 |
@@ -220,6 +221,9 @@ dired 里常用：`RET` 打开、`^` 上一级、`m` / `u` 标记 / 取消、`C`
   Emacs 没有自带模式的语言除外，要下载语法才有高亮。语法放在配置目录的 `tree-sitter/` 里。
   只管 `init-prog.el` 里 `treesit-auto-langs` 列出的语言（其他语言用原来的模式，不询问），
   `M-x treesit-auto-install-all` 一次装齐。C/C++ 建议装上：大文件里 tree-sitter 模式比原来的模式快得多。
+- **缩进宽度**：项目里有 `.editorconfig`（或 `.dir-locals.el`、文件变量）就按它的；没有的话按文件里已有的缩进
+  猜（2 格、4 格还是 tab，dtrt-indent），C/C++、JS/TS、Go、Rust、Shell、CSS 等都适用；Python 自己会猜。
+  不会按语言服务器格式化（clangd 没有 `.clang-format` 时用 2 格的 LLVM 风格，`C-c e f` 会把整个文件改成它的风格）。
 - **eglot（LSP）**：打开代码文件时，装了对应语言服务器的自动连上，提供跳转、补全、报错、重命名；
   没装的语言不会提示。常用的语言服务器：
 

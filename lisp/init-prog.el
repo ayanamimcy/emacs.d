@@ -26,6 +26,27 @@
   :ensure nil
   :hook (after-init . editorconfig-mode))
 
+;; 缩进宽度：项目没写 .editorconfig 时，按文件里已有的缩进猜（2 格、4 格、tab），
+;; 不在配置里写死某个项目的风格。优先级：文件变量 / .dir-locals.el / .editorconfig > 猜的 > 模式默认。
+;; 挂在 prog-mode-hook 上：这时文件变量、目录变量和 editorconfig 还没应用，它们后应用，会覆盖猜的结果。
+;; 只用在 dtrt-indent 专门支持的模式（C/C++、JS/TS、Go、Rust、Shell、CSS 等）；
+;; Python 自己会猜，elisp 不需要
+(defvar dtrt-indent-hook-mapping-list)
+
+(defun my-dtrt-indent-maybe ()
+  "当前模式是 dtrt-indent 专门支持的，就按文件内容猜缩进宽度。"
+  (require 'dtrt-indent)
+  (when (seq-some (lambda (entry)
+                    (and (not (eq (car entry) 'default))
+                         (derived-mode-p (car entry))))
+                  dtrt-indent-hook-mapping-list)
+    (dtrt-indent-mode 1)))
+
+(use-package dtrt-indent
+  :defer t
+  :hook (prog-mode . my-dtrt-indent-maybe)
+  :custom (dtrt-indent-verbosity 0))       ; 不在回显区报告猜的结果
+
 ;; tree-sitter：更准确的语法高亮和缩进。第一次打开某种语言的文件时询问是否下载语法
 ;; （需要 C 编译器：Mac 上是 Xcode Command Line Tools）
 (use-package treesit-auto
