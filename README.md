@@ -218,19 +218,24 @@ dired 里常用：`RET` 打开、`^` 上一级、`m` / `u` 标记 / 取消、`C`
 - **tree-sitter**：第一次打开某种语言的文件时会问要不要下载这种语言的语法（下载后在本机编译，几秒钟），
   装好后高亮和缩进更准确（重新打开文件生效）。不下载也能用，用的是原来的模式；Go、Rust、TypeScript 这些
   Emacs 没有自带模式的语言除外，要下载语法才有高亮。语法放在配置目录的 `tree-sitter/` 里。
+  只管 `init-prog.el` 里 `treesit-auto-langs` 列出的语言（其他语言用原来的模式，不询问），
+  `M-x treesit-auto-install-all` 一次装齐。C/C++ 建议装上：大文件里 tree-sitter 模式比原来的模式快得多。
 - **eglot（LSP）**：打开代码文件时，装了对应语言服务器的自动连上，提供跳转、补全、报错、重命名；
   没装的语言不会提示。常用的语言服务器：
 
   | 语言 | 语言服务器 | Mac 安装 |
   |---|---|---|
   | Python | basedpyright 或 pylsp | `uv tool install basedpyright` |
-  | JavaScript / TypeScript | typescript-language-server | `npm i -g typescript-language-server typescript` |
+  | TypeScript 7 / JavaScript | TypeScript 自带（`tsc --lsp`） | 项目里装 `typescript@7`，或 `npm i -g @typescript/native-preview`（tsgo） |
+  | TypeScript 6 及以前 | typescript-language-server | `npm i -g typescript-language-server typescript` |
   | Go | gopls | `go install golang.org/x/tools/gopls@latest` |
   | Rust | rust-analyzer | `rustup component add rust-analyzer` |
   | C / C++ | clangd | Xcode Command Line Tools 自带 |
   | Bash | bash-language-server | `npm i -g bash-language-server` |
 
   Mac 上从 Dock 启动的 Emacs 会从登录 shell 读取 PATH，装在 `~/.local/bin`、`~/go/bin` 等处的程序也能找到。
+  TypeScript 先找离文件最近的 `node_modules`：有 tsgo，或者 typescript 是 7.x，就用项目里的；
+  都没有时用 PATH 里的 tsgo，再没有才用 typescript-language-server。
 - **magit**：`C-x g` 打开状态页，`s` 暂存、`u` 取消暂存、`c c` 提交（写完说明 `C-c C-c`）、`P p` push、
   `F p` pull、`l l` 看历史，`?` 列出所有命令。行号旁边的颜色条标出改过的行。
 - **终端**：`` C-` `` 在底部弹出终端，在项目里时目录是项目根目录，每个项目一个终端。
