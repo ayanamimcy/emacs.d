@@ -20,7 +20,8 @@ git clone git@github.com:ayanamimcy/emacs.d.git ~/.config/emacs
 
 系统设置 → 键盘 → 键盘快捷键 → 修饰键：把 **Caps Lock 改成 Control**。
 
-tree-sitter 语法要在本机编译，需要 C 编译器：`xcode-select --install`。
+tree-sitter 语法要在本机编译，需要 C 编译器：`xcode-select --install`。装语法见下面的
+[tree-sitter 语法](#tree-sitter-语法每台电脑装一次)。
 
 ### Linux（CachyOS，偶尔用）
 
@@ -38,6 +39,25 @@ ssh <这台机器> -t emacsclient -t
 
 在终端里用时 Cmd 当不了 Meta，要在终端程序里把 **Option 设成 Meta**（iTerm2：Profiles → Keys → Left Option key = Esc+；
 Ghostty：`macos-option-as-alt = true`）。复制的内容会通过 OSC 52 送到 Mac 剪贴板（iTerm2 要在设置里允许终端访问剪贴板；Terminal.app 不支持）。
+
+### tree-sitter 语法（每台电脑装一次）
+
+语法是在本机编译出来的二进制文件（Linux 上是 `.so`，Mac 上是 `.dylib`），放在配置目录的 `tree-sitter/` 里，
+**不进 git**，换一台电脑要重新装。需要联网和 C 编译器（Mac：`xcode-select --install`；Linux 一般已经有 gcc）。
+同一台电脑上开多少个终端、`emacsclient` 窗口都不用再装。
+
+1. 拉取最新配置（`M-x my-update-config`，或在配置目录里 `git pull`），重启 Emacs
+   （Linux 的 daemon：`systemctl --user restart emacs`）。
+2. `M-x treesit-auto-install-all`：按 `init-prog.el` 里的 `treesit-auto-langs` 一次装齐，要几分钟。
+3. 第一次打开 JS 文件时会问要不要装 `jsdoc`（文档注释的高亮，不在上面的表里），答 `y`。
+
+不一次装齐也行：打开某种语言的文件时会问要不要下载语法，答 `y` 只装这一种。
+
+**装的版本**：Emacs 31 的 tree-sitter 模式各自指定了测试过的语法版本，但要这个模式加载过才知道，
+所以 `treesit-auto-install-all` 对还没加载过的语言装的是语法仓库的最新版，一般没问题。
+万一某种语言打开后高亮不对，或者 `*Warnings*` 里有 tree-sitter 的 query 错误：先打开一个这种语言的文件
+（对应的模式就加载了），再 `M-x treesit-install-language-grammar` 重新装这一种（这时用的是 Emacs 指定的版本；
+问安装目录时直接回车，用默认的 `tree-sitter/`），然后重启 Emacs。
 
 ## 结构
 
@@ -220,7 +240,8 @@ dired 里常用：`RET` 打开、`^` 上一级、`m` / `u` 标记 / 取消、`C`
   装好后高亮和缩进更准确（重新打开文件生效）。不下载也能用，用的是原来的模式；Go、Rust、TypeScript 这些
   Emacs 没有自带模式的语言除外，要下载语法才有高亮。语法放在配置目录的 `tree-sitter/` 里。
   只管 `init-prog.el` 里 `treesit-auto-langs` 列出的语言（其他语言用原来的模式，不询问），
-  `M-x treesit-auto-install-all` 一次装齐。C/C++ 建议装上：大文件里 tree-sitter 模式比原来的模式快得多。
+  `M-x treesit-auto-install-all` 一次装齐（每台电脑各装一次，见[安装](#tree-sitter-语法每台电脑装一次)）。
+  C/C++ 建议装上：大文件里 tree-sitter 模式比原来的模式快得多。
 - **缩进宽度**：项目里有 `.editorconfig`（或 `.dir-locals.el`、文件变量）就按它的；没有的话按文件里已有的缩进
   猜（2 格、4 格还是 tab，dtrt-indent），C/C++、JS/TS、Go、Rust、Shell、CSS 等都适用；Python 自己会猜。
   不会按语言服务器格式化（clangd 没有 `.clang-format` 时用 2 格的 LLVM 风格，`C-c e f` 会把整个文件改成它的风格）。
