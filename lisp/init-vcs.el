@@ -15,13 +15,18 @@
 ;; magit 的命令菜单（transient）也用浮动窗口显示，终端里退回底部。
 ;; 和 which-key 一样是全局开关，每次切换窗口都重新判断
 (defun my-transient-posframe-setup (&rest _)
-  "图形界面里 transient 菜单用浮动窗口显示，终端里用底部。状态没变时什么都不做。"
-  (let ((want (childframe-completion-workable-p)))
-    (unless (eq want (bound-and-true-p transient-posframe-mode))
-      (transient-posframe-mode (if want 1 -1)))))
+  "图形界面里 transient 菜单用浮动窗口显示，终端里用底部。状态没变时什么都不做。
+transient 还没加载时什么都不做（不为了它在启动时加载 transient），加载后会调用一次。"
+  (when (featurep 'transient)
+    (let ((want (childframe-completion-workable-p)))
+      (unless (eq want (bound-and-true-p transient-posframe-mode))
+        (transient-posframe-mode (if want 1 -1))))))
+
+(with-eval-after-load 'transient
+  (my-transient-posframe-setup))
 
 (use-package transient-posframe
-  :hook ((emacs-startup server-after-make-frame window-selection-change-functions)
+  :hook ((server-after-make-frame window-selection-change-functions)
          . my-transient-posframe-setup)
   :custom
   (transient-posframe-border-width posframe-border-width)

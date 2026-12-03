@@ -5,9 +5,12 @@
 
 ;;; Code:
 
-;; 启动期间暂停 GC，启动完由 gcmh 接管（见 init-base.el）
+;; 启动期间暂停 GC，启动完由 gcmh 接管（见 init-base.el）。
+;; gc-cons-percentage gcmh 不管，启动完要自己改回默认的 0.1，
+;; 否则堆越大两次 GC 之间允许分配的越多（堆的一半），内存一直偏高
 (setq gc-cons-threshold most-positive-fixnum
       gc-cons-percentage 0.5)
+(add-hook 'emacs-startup-hook (lambda () (setq gc-cons-percentage 0.1)))
 
 ;; 有 .el 比 .elc 新时加载 .el
 (setq load-prefer-newer noninteractive)
