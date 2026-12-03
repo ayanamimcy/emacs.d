@@ -108,6 +108,9 @@
   :custom
   (eglot-autoshutdown t)                    ; 项目的文件都关了就停掉语言服务器
   (eglot-events-buffer-config '(:size 0))   ; 不记通信日志，快一些
+  ;; 不用“输入时格式化”：eglot 每按一次回车都同步等语言服务器返回，clangd 要约 250ms，
+  ;; 界面会顿一下（忽略后 3ms）。换行后的缩进由 Emacs 的模式自己做
+  (eglot-ignored-server-capabilities '(:documentOnTypeFormattingProvider))
   :config
   ;; 换掉自带的 TypeScript/JavaScript 设置（见上面 `my-ts-server-contact'）
   (add-to-list 'eglot-server-programs
