@@ -147,7 +147,7 @@
      ("j" "工作记录" entry (file+olp+datetree "journal.org")
       "* %<%H:%M> %?")
      ("m" "会议" entry (file+olp+datetree "journal.org")
-      "* %<%H:%M> 会议：%^{主题}\n%?" :clock-in t :clock-resume t)))
+      "* %<%H:%M> 会议：%?" :clock-in t :clock-resume t)))
 
   ;; agenda
   (org-agenda-window-setup 'current-window)
