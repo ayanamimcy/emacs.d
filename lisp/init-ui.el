@@ -134,6 +134,16 @@
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
 (pixel-scroll-precision-mode 1)
 
+;; Ctrl+滚轮不调字号（容易误碰）。去掉 mwheel 里的 text-scale（Ctrl）和 global-text-scale（Ctrl+Meta），
+;; 要用 setopt 才会重新绑定按键；再绑成 ignore，免得提示 "C-<wheel-up> is undefined"。
+;; 要调字号用 C-x C-= / C-x C-- / C-x C-0
+(setopt mouse-wheel-scroll-amount
+        (seq-remove (lambda (x) (memq (cdr-safe x) '(text-scale global-text-scale)))
+                    mouse-wheel-scroll-amount))
+(dolist (key '("C-<wheel-up>" "C-<wheel-down>" "C-M-<wheel-up>" "C-M-<wheel-down>"
+               "C-<mouse-4>" "C-<mouse-5>" "C-M-<mouse-4>" "C-M-<mouse-5>"))
+  (keymap-global-set key #'ignore))
+
 (provide 'init-ui)
 
 ;;; init-ui.el ends here
