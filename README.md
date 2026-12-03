@@ -77,6 +77,7 @@ lisp/
   init-calendar.el     农历、中国和日本节假日
   init-org.el          日程、任务、capture、工作记录
   init-markdown.el     Markdown
+  init-notes.el        笔记（denote）
   init-dired.el        文件管理（dired）
   init-shell.el        终端（eat）
   init-vcs.el          git（magit、diff-hl）
@@ -138,6 +139,30 @@ iOS 上用 Beorg 时，要在 Beorg 的设置里加上 `NEXT`、`WAIT`、`CANCEL
 - 截图到剪贴板：Mac `⌘⌃⇧4`，Linux 用 Spectacle 截图后复制。
 - 终端里的 Emacs（`emacsclient -t`）显示不了图片，只能看到链接。
 
+## 笔记（denote）
+
+一篇笔记一个文件，放在 `~/org/notes/`（`custom.el` 里 `my-notes-directory` 可以改），跟着 org 目录一起同步。
+**文件名就是索引**：`日期时间--标题__关键词.org`，比如
+`20261203T235849--emacs-配置-笔记方案__工具_emacs.org`，不用数据库，`C-x b`、dired、全文搜索都能直接找，
+拼音首字母也能匹配标题。默认是 org，`C-c n m` 新建 Markdown 笔记（`my-notes-file-type` 可以把默认改成 Markdown）。
+
+| 按键 | 作用 |
+|---|---|
+| `C-c n n` | 新建笔记：输入标题，再选关键词（可以选已有的，也可以输入新的，逗号分隔） |
+| `C-c n m` | 新建 Markdown 笔记 |
+| `C-c n o` | 打开笔记：输入标题找，找不到就新建 |
+| `C-c n s` | 在笔记里全文搜索 |
+| `C-c n l` | 插入指向另一篇笔记的链接 |
+| `C-c n b` | 反向链接：哪些笔记链接到这一篇 |
+| `C-c n r` | 改标题 / 关键词，文件名和文件头一起改 |
+| `C-c n d` | 在 dired 里打开笔记目录（日期、标题、关键词分别上色） |
+
+- 打开的笔记 buffer 名显示成标题（前面有 `[D]`），有反向链接时后面带 `<-->`。改了标题，保存后 buffer 名跟着变；
+  要连文件名一起改用 `C-c n r`。
+- 链接按 ID 指向笔记，改标题、改关键词都不会断。
+- 和 org 文件的分工：日程、任务、工作记录还是 inbox / tasks / journal（`C-c c`）；要长期留着、
+  互相引用的内容写成笔记。
+
 ## AI 助手（gptel）
 
 `lisp/init-ai.el`。后端全部在 `custom.el` 里配：`my-ai-backends`（名字、类型、地址、key、模型列表）和
@@ -189,6 +214,7 @@ iOS 上用 Beorg 时，要在 Beorg 的设置里加上 `NEXT`、`WAIT`、`CANCEL
 | `C-c o i` / `C-c o t` | 打开 inbox / tasks |
 | `C-c o s` | 在 org 目录里全文搜索 |
 | `C-c o h` | 在所有任务的标题里跳转 |
+| `C-c n n` / `C-c n o` / `C-c n s` | 新建 / 打开 / 搜索笔记（见[笔记](#笔记denote)） |
 | `C-c C-t` | 改任务状态 |
 | `C-c C-s` / `C-c C-d` | 设开始日期 / 截止日期 |
 | `C-c C-w` | 把条目移到别的标题下（整理收件箱） |
@@ -268,5 +294,4 @@ dired 里常用：`RET` 打开、`^` 上一级、`m` / `u` 标记 / 取消、`C`
 
 ## 以后
 
-1. 笔记：denote（md 和 org 都支持）
-2. 博客：ox-hugo + Hugo
+1. 博客：ox-hugo + Hugo

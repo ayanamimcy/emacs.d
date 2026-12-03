@@ -32,6 +32,7 @@
 (require 'init-calendar)
 (require 'init-org)
 (require 'init-markdown)
+(require 'init-notes)                ; 笔记（denote）
 
 ;; 文件、终端、写代码
 (require 'init-dired)

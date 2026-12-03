@@ -16,6 +16,14 @@
   "org 文件目录（日程、任务、工作记录）。"
   :type 'directory)
 
+(defcustom my-notes-directory nil
+  "笔记（denote）目录。nil 时用 `my-org-directory' 下的 notes/。"
+  :type '(choice (const :tag "org 目录下的 notes/" nil) directory))
+
+(defcustom my-notes-file-type 'org
+  "新笔记的格式：org，或 markdown-yaml（Markdown，YAML 头）。C-c n m 总是新建 Markdown 笔记。"
+  :type '(choice (const org) (const markdown-yaml)))
+
 (defcustom my-package-archives-alist
   '((melpa . (("gnu"    . "https://elpa.gnu.org/packages/")
               ("nongnu" . "https://elpa.nongnu.org/nongnu/")

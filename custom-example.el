@@ -8,6 +8,8 @@
 ;;; Code:
 
 ;; (setq my-org-directory "~/org/")              ; org 文件目录
+;; (setq my-notes-directory "~/notes/")          ; 笔记（denote）目录，默认 org 目录下的 notes/
+;; (setq my-notes-file-type 'markdown-yaml)      ; 新笔记默认用 Markdown（默认 org）
 ;; (setq my-package-archives 'melpa)             ; 软件源：melpa、tuna、ustc
 ;; (setq my-font "Sarasa Mono SC")               ; 字体（中英文 2:1 的等宽字体）
 ;; (setq my-font-size 150)                       ; 字号，1/10 pt（默认 Mac 150，其他 110）
